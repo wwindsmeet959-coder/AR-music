@@ -14,7 +14,8 @@
     "SERVE_STATIC": "0",
     "API_LOG": "1",
     "AETHER_REGION": "US",
-    "AETHER_LANG": "en"
+    "AETHER_LANG": "en",
+    "STREAM_BACKEND_URL": "https://ar-music-stream.onrender.com"
   },
   "observability": {
     "enabled": true

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ar-music-stream
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: SERVE_STATIC
+        value: "0"
+      - key: API_LOG
+        value: "1"
+      - key: AETHER_REGION
+        value: US
+      - key: AETHER_LANG
+        value: en
