@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#f8f8f6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="AR MUSIC" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="AR MUSIC — a liquid glass listening experience. Light, sound, and physics in motion." />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icons/ar-icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/ar-icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icons/ar-icon-512.png" />
+    <link rel="apple-touch-icon" href="/icons/ar-icon-192.png" />
+    <title>AR MUSIC — Liquid Sound</title>
+    <style>
+      /* AMOLED-black first paint while a fresh launch take is about to run. */
+      html[data-launching='true'],
+      html[data-launching='true'] body {
+        background: #000000 !important;
+      }
+      html[data-launching='true'] body {
+        margin: 0;
+        color: #ffffff;
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('ar-music-v2');
+          var enabled = true;
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            var settings = parsed && parsed.state && parsed.state.settings;
+            if (settings && settings.launchAnimation === false) enabled = false;
+          }
+          if (enabled) document.documentElement.setAttribute('data-launching', 'true');
+        } catch (e) {
+          document.documentElement.setAttribute('data-launching', 'true');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

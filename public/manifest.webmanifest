@@ -1,0 +1,50 @@
+{
+  "name": "AR MUSIC — Liquid Sound",
+  "short_name": "AR MUSIC",
+  "description": "AR MUSIC — a physics-driven Liquid Glass music experience. Search and stream live songs, build mood radio queues and download music for offline listening.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f4f2ed",
+  "theme_color": "#f4f2ed",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/ar-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/ar-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/ar-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Search music",
+      "short_name": "Search",
+      "url": "/?view=search",
+      "icons": [{ "src": "/icons/ar-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Your Library",
+      "short_name": "Library",
+      "url": "/?view=library",
+      "icons": [{ "src": "/icons/ar-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

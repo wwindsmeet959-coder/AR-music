@@ -1,0 +1,11 @@
+/* AR MUSIC — style entry. Order matters: tokens set the design system, shell
+   and components build the layout, pages style the routed views, player and
+   overlays sit above, and all responsive rules live alongside their modules. */
+@import './tokens.css';
+@import './shell.css';
+@import './components.css';
+@import './pages.css';
+@import './player.css';
+@import './overlays.css';
+@import './lyrics.css';
+@import './launch.css';
