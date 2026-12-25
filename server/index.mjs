@@ -730,12 +730,16 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`\n  AR MUSIC · streaming backend listening on http://localhost:${PORT}`);
-  console.log(`  • API:  /api/health · /api/search · /api/radio · /api/recommendations · /api/stream/:id · /api/download/:id · /api/lyrics`);
-  const hasDist = fs.existsSync(path.join(DIST, 'index.html'));
-  console.log(SERVE_STATIC && hasDist ? `  • App:  http://localhost:${PORT}/ (serving ./dist)\n` : `  • App:  run \`npm run dev\` (Vite proxies /api here)\n`);
-});
+export { server };
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  server.listen(PORT, HOST, () => {
+    console.log(`\n  AR MUSIC · streaming backend listening on http://localhost:${PORT}`);
+    console.log(`  • API:  /api/health · /api/search · /api/radio · /api/recommendations · /api/stream/:id · /api/download/:id · /api/lyrics`);
+    const hasDist = fs.existsSync(path.join(DIST, 'index.html'));
+    console.log(SERVE_STATIC && hasDist ? `  • App:  http://localhost:${PORT}/ (serving ./dist)\n` : `  • App:  run \`npm run dev\` (Vite proxies /api here)\n`);
+  });
+}
 
 server.on('clientError', (err, socket) => {
   socket?.destroy?.();

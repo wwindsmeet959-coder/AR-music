@@ -10,6 +10,8 @@
     "preview": "vite preview --host 0.0.0.0 --port 4173",
     "server": "node server/index.mjs",
     "start": "node server/index.mjs",
+    "cf:dev": "wrangler dev",
+    "cf:deploy": "npm run build && wrangler deploy",
     "typecheck": "tsc -b --pretty false"
   },
   "dependencies": {
@@ -31,6 +33,7 @@
     "@vitejs/plugin-react": "^6.4.0",
     "playwright": "^1.66.1",
     "typescript": "^7.1.2",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
   }
 }
